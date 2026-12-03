@@ -54,7 +54,7 @@ in order: (i) the entrant with the higher score in Track 3; (ii) if still tied, 
 with the higher score in Track 1; (iii) if still tied, the entrant with the higher score in
 Track 2.
 
-The 2026 AI LEague Season Champion was rosscomp1 (Ross Williams)
+The 2026 AI League Season Champion was rosscomp1 (Ross Williams)
 
 ## Alpha Season
 
