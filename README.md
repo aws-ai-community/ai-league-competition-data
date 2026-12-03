@@ -43,6 +43,19 @@ Model-customisation competitions: fine-tune a small base model (Bedrock RFT / RL
 | [Virtual EMEA](competitions/2026/fine-tuning/Virtual-EMEA/)    | October 2026   | 1 online qualifier + 5 finale rounds | Much harder than APJ (0% win rate in R1); finale 5 double points | alexli   |
 | [Virtual GCR](competitions/2026/fine-tuning/GCR-Virtual/)      | October 2026   | 1 online qualifier + 5 finale rounds | Prompt-engineering finale on base Nova Pro; finale 5 double points | Scotttt |
 
+## AI League Season Champion
+
+AI League 2026 had a concept of a season champion, defined in the rules as: -
+
+One (1) Season Champion is selected based on the best combined score across
+all three tracks. The Season Champion earns qualification to the Grand Finale. In
+the event of a tie in combined score, the tiebreaker will be determined as follows,
+in order: (i) the entrant with the higher score in Track 3; (ii) if still tied, the entrant
+with the higher score in Track 1; (iii) if still tied, the entrant with the higher score in
+Track 2.
+
+The 2026 AI League Season Champion was rosscomp1 (Ross Williams)
+
 ## Alpha Season
 
 The [Agentic Football Alpha Season](https://agenticfootballcup.ai/): a separate, public league season of Agentic Football, played across six leagues (A to F) rather than as an AI League knockout event.
@@ -51,6 +64,11 @@ The [Agentic Football Alpha Season](https://agenticfootballcup.ai/): a separate,
 | ----------------------------------------------- | ------------- | -------------------------- | -------------------------------------------------------- | ------------------------------ |
 | [Alpha Season](competitions/2026/alpha-season/) | Sept–Oct 2026 | Six-league season, 7 weeks | Leagues A-F, ~70 matches per team, plus 4 special prizes | League winners, see event page |
 
+## re:Invent 2026 Finals
+The AWS Agentic Football Cup Grand Finale at re:Invent: groups followed by a 16-team knockout. Like the Alpha Season, it is not an AI League knockout event.
+| Event                                                | Date          | Format                                  | Details                                                           | Champion     |
+| ---------------------------------------------------- | ------------- | --------------------------------------- | ----------------------------------------------------------------- | ------------ |
+| [Grand Finale](competitions/2026/reinvent-finals/)   | 2 Dec 2026    | 8 groups, then 16-team knockout         | 47 teams; R16 → QF → SF → 3rd-place match → Final                 | JPMC-Rogue0  |
 ## Directory Structure
 
 ```
@@ -97,8 +115,11 @@ competitions/
     │   │   └── README.md             # Scoring explanation + per-round results
     │   └── GCR-Virtual/             # Postponed qualifier + prompt-engineering finale on base Nova Pro
     │       └── README.md             # Finale format + per-question results
-    └── alpha-season/                 # Public Agentic Football Alpha Season (not an AI League event)
-        └── README.md                 # League winners, prizes, top 10 tables, notes
+    ├── alpha-season/                 # Public Agentic Football Alpha Season (not an AI League event)
+    │   └── README.md                 # League winners, prizes, top 10 tables, notes
+    └── reinvent-finals/              # re:Invent 2026 Grand Finale (groups + 16-team knockout)
+        ├── README.md                 # Group tables, knockout results, final order, lessons
+        └── bracket.svg
 source/
 └── agentic-sprites/              # 100×100 PNG sprite assets for all maze tile types
 scripts/

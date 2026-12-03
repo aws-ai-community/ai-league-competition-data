@@ -21,7 +21,7 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def render(rounds, titles, out_path):
+def render(rounds, titles, out_path, third_place=None, prizes=None):
     """rounds: list of rounds; each round is a list of matches
     (topTeam, topScore, botTeam, botScore, winner='top'|'bot').
     Round 0 is the widest; each later round has half as many matches."""
@@ -84,6 +84,19 @@ def render(rounds, titles, out_path):
     champ_cy = centers[-1][0]
     cx = col_x(n_rounds - 1) + BOX_W + 16
     svg.append(f"<text x='{cx}' y='{champ_cy+5:.0f}' font-size='16'>🏆</text>")
+
+    # optional 3rd-place match, drawn under the final (no connectors)
+    # third_place = (topTeam, topScore, botTeam, botScore, winner); prizes = (final_caption, third_caption)
+    if third_place:
+        x = col_x(n_rounds - 1)
+        cy3 = champ_cy + 150
+        svg.append(f"<text x='{x + BOX_W / 2:.0f}' y='{cy3 - BOX_H / 2 - 10:.0f}' text-anchor='middle' font-size='13' font-weight='700' fill='{TXT}'>3RD PLACE</text>")
+        svg.append(box(x, cy3, *third_place))
+        if prizes:
+            svg.append(f"<text x='{x + BOX_W / 2:.0f}' y='{cy3 + BOX_H / 2 + 18:.0f}' text-anchor='middle' font-size='11' fill='{LINE}'>{esc(prizes[1])}</text>")
+    if prizes:
+        x = col_x(n_rounds - 1)
+        svg.append(f"<text x='{x + BOX_W / 2:.0f}' y='{champ_cy + BOX_H / 2 + 18:.0f}' text-anchor='middle' font-size='11' fill='{LINE}'>{esc(prizes[0])}</text>")
 
     svg.append("</svg>")
     with open(out_path, "w") as f:
@@ -201,13 +214,45 @@ NAMER = [
     ],
 ]
 
+# --- re:Invent 2026 Grand Finale ------------------------------------------
+# 3rd-place match (hAGI10 4-2 Shoot, then prompt) is not drawn: no slot for it.
+REINVENT = [
+    [  # Round of 16
+        ("PolishThunder", 5, "JPMC-ClauAcosta", 11, "bot"),
+        ("hAGI10", 14, "BigMrv United", 5, "top"),
+        ("Glowing Vertex", 5, "Seoulshark", 8, "bot"),
+        ("Scott", 4, ".rosscomp1.", 6, "bot"),
+        ("JPMC ChaseTheBall", 4, "JPMC-Rogue0", 5, "bot"),
+        ("MrG", 2, "Besaid Auroch", 6, "bot"),
+        ("Pour Decisions", 2, "00LozicCode", 3, "bot"),
+        ("Knight_Terrors", 4, "Shoot, then prompt", 5, "bot"),
+    ],
+    [  # Quarter-finals
+        ("JPMC-ClauAcosta", 3, "hAGI10", 4, "bot"),
+        ("Seoulshark", 6, ".rosscomp1.", 5, "top"),
+        ("JPMC-Rogue0", 6, "Besaid Auroch", 4, "top"),
+        ("00LozicCode", 3, "Shoot, then prompt", 7, "bot"),
+    ],
+    [  # Semi-finals
+        ("hAGI10", 4, "Seoulshark", 6, "bot"),
+        ("JPMC-Rogue0", 4, "Shoot, then prompt", 3, "top"),
+    ],
+    [  # Final
+        ("Seoulshark", 3, "JPMC-Rogue0", 5, "bot"),
+    ],
+]
+
 EVENTS = [
     (APJ, TITLES_16, "competitions/2026/agentic-football/Virtual-APJ/bracket.svg"),
     (EMEA, TITLES_16, "competitions/2026/agentic-football/Virtual-EMEA/bracket.svg"),
     (GCR, TITLES_16, "competitions/2026/agentic-football/GCR-Virtual/bracket.svg"),
     (NAMER, TITLES_16, "competitions/2026/agentic-football/NAMER-Virtual/bracket.svg"),
+    (REINVENT, TITLES_16, "competitions/2026/reinvent-finals/bracket.svg",
+     {"third_place": ("hAGI10", 4, "Shoot, then prompt", 2, "top"),
+      "prizes": ("1st $30,000 · 2nd $15,000", "3rd $5,000")}),
 ]
 
 if __name__ == "__main__":
-    for rounds, titles, out in EVENTS:
-        render(rounds, titles, out)
+    for ev in EVENTS:
+        rounds, titles, out = ev[:3]
+        render(rounds, titles, out, **(ev[3] if len(ev) > 3 else {}))
